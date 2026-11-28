@@ -1,0 +1,27 @@
+---
+- name: Install and configure Nginx web server
+  hosts: localhost
+  connection: local
+  become: true
+
+  tasks:
+    - name: Update Ubuntu package cache
+      apt:
+        update_cache: yes
+
+    - name: Install Nginx
+      apt:
+        name: nginx
+        state: present
+
+    - name: Start and enable Nginx
+      service:
+        name: nginx
+        state: started
+        enabled: yes
+
+    - name: Deploy custom webpage
+      copy:
+        src: templates/index.html
+        dest: /var/www/html/index.html
+        mode: '0644'
